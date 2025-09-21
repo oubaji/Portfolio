@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uroobah's CV</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            /* stack content and footer */
+            background: #e6e6e6;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            margin: 310px auto 0;
+            /* top spacing */
+            z-index: 1;
+        }
+
+        .background-circle {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(90, 115, 255, 0.35), transparent 70%);
+            position: absolute;
+            top: 50%;
+            left: 80%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        h1 {
+            font-size: 80px;
+            font-weight: 900;
+            color: black;
+            margin: 0;
+            z-index: 1;
+            position: relative;
+        }
+
+
+        nav {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            z-index: 1;
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+            font-weight: 400;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: black;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Spacer to push footer down */
+        .spacer {
+            height: 300px;
+            /* adjust as needed for scroll */
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #f1f1f1;
+            padding: 40px 80px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 150px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: #333;
+            margin: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #5a73ff;
+        }
+
+        .footer-col img {
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .icons {
+            display: flex;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        .para {
+            position: relative;
+            text-align: center;
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 250px auto 0;
+        }
+
+        .para::before,
+        .para::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(90, 115, 255, 0.3), transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .para::before {
+            top: -50px;
+            left: -80px;
+        }
+
+        .para::after {
+            bottom: -50px;
+            right: -80px;
+        }
+
+        .para p {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            margin: 0;
+            text-align: justify;
+        }
+
+        h2 {
+            font-size: 25px;
+            font-weight: 700;
+            color: rgb(71, 71, 71);
+            margin: 0 auto 50px auto;
+            z-index: 1;
+            position: relative;
+        }
+
+        .projects {
+            max-width: 1000px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .projects dl {
+            margin: 0;
+            padding: 0;
+        }
+
+        .projects dt {
+            font-size: 25px;
+            font-weight: 700;
+            color: rgb(71, 71, 71);
+            margin-top: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .projects dd {
+            margin: 10px 0 20px 20px;
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+        }
+
+        .projects dd:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .project {
+            margin-bottom: 30px;
+            padding: 10px 20px 30px 20px;
+            border-radius: 10px;
+            background-color: #f1f1f1;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .project:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="background-circle"></div>
+        <h1>PROJECTS</h1>
+
+        <!-- Navigation Links -->
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profile.html">Professional Profile</a>
+            <a href="education.html">Education</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Projects</a>
+        </nav>
+    </div>
+
+    <div class="para">
+        <h2>MY WORK</h2>
+        <p>Throughout my academic journey, I have worked on a variety of projects that reflect my technical expertise,
+            creativity, and problem-solving abilities. These projects span multiple domains, including web development,
+            database management, and low-level programming. Each project allowed me to apply theoretical knowledge in
+            practical scenarios, strengthen my skills in different technologies, and deliver efficient, user-focused
+            solutions.</p>
+
+    </div>
+
+    <div class="projects">
+        <dl>
+            <div class="project">
+                <dt>Weather Detection System (OOP & API)</dt>
+                <dd>Developed a real-time weather detection system using Object-Oriented Programming principles and
+                    API
+                    integration. Designed the application to fetch and display accurate weather updates, showcasing
+                    skills
+                    in modular programming and API handling.</dd>
+            </div>
+
+            <div class="project">
+                <dt>Chatbot 2.0 (DSA & Gemini API)</dt>
+                <dd>Built an intelligent chatbot leveraging Data Structures and Algorithms with Gemini API
+                    integration.
+                    Focused on enhancing response accuracy and conversational efficiency, demonstrating
+                    problem-solving
+                    and
+                    algorithmic thinking.</dd>
+            </div>
+
+            <div class="project">
+                <dt>Airline Management System (MySQL)</dt>
+                <dd>Designed and implemented a relational database-driven management system for airline operations.
+                    The
+                    system included data handling for flights, crew, and passengers, ensuring reliable data storage,
+                    retrieval, and integrity.</dd>
+            </div>
+
+            <div class="project">
+                <dt>Student Management System (MySQL)</dt>
+                <dd>Developed a database-based system for managing student records, departments, and academic data.
+                    Applied
+                    SQL queries, constraints, and relationships to maintain data accuracy and improve accessibility.
+                </dd>
+            </div>
+
+            <div class="project">
+                <dt>E-commerce Website – Trendy Almari (WordPress)</dt>
+                <dd>Created a functional e-commerce website using WordPress, focusing on user-friendly navigation,
+                    product
+                    listing, and secure checkout. Highlighted web development and CMS customization skills.</dd>
+            </div>
+
+            <div class="project">
+                <dt>Netflix Clone (HTML & CSS)</dt>
+                <dd>Designed a static Netflix clone using HTML and CSS to replicate the front-end design and layout
+                    of
+                    the
+                    platform. Gained experience in responsive web design and UI/UX structuring.</dd>
+            </div>
+
+            <div class="project">
+                <dt>Text Editor (Assembly Language)</dt>
+                <dd>Implemented a basic text editor in assembly language, showcasing low-level programming skills,
+                    memory
+                    handling, and efficient resource utilization.</dd>
+            </div>
+
+            <div class="project">
+                <dt>Multitasking Calculator (Assembly Language)</dt>
+                <dd>Developed a calculator capable of handling multiple operations simultaneously using assembly
+                    language,
+                    reflecting knowledge of system-level programming and multitasking concepts.</dd>
+            </div>
+        </dl>
+    </div>
+
+    <!-- Spacer to push footer down -->
+    <div class="spacer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+
+            <!-- Column 1: Contact Me -->
+            <div class="footer-col">
+                <h3>Contact Me</h3>
+                <p><img src="images/email.png" width="20">
+                    uroobahovais1@gmail.com
+                </p>
+                <p><img src="images/address.png" width="20">
+                    House #226, Block C, Eden City, Lahore
+                </p>
+                <p><img src="images/contact.png" width="20">
+                    +92 328 812 9484
+                </p>
+            </div>
+
+            <!-- Column 2: Information -->
+            <div class="footer-col">
+                <h3>Information</h3>
+                <a href="profile.html">Professional Profile</a>
+                <a href="education.html">Education</a>
+                <a href="skills.html">Skills</a>
+                <a href="projects.html">Projects</a>
+            </div>
+
+            <!-- Column 3: Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="skills.html">My Skills</a>
+                <a href="projects.html">My Projects</a>
+            </div>
+
+            <!-- Column 4: Social Media -->
+            <div class="footer-col">
+                <h3>Follow Me</h3>
+                <div class="icons">
+
+                    <a href="https://web.facebook.com/profile.php?id=61554270351829">
+                        <img src="images/facebook.png" alt="Facebook" width="25">
+                    </a>
+                    <a href="https://www.instagram.com/itz.ou_">
+                        <img src="images/instagram.png" alt="Instagram" width="25">
+                    </a>
+                    <a href="https://github.com/oubaji">
+                        <img src="images/github.png" alt="GitHub" width="25">
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Uroobah Ovais. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
